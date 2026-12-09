@@ -4,11 +4,11 @@
 
 | # | Name | Student ID | Tutorial group | GitHub username |
 |---|------|------------|----------------|-----------------|
-| 1 | Abdelrahman Rizk | [ID] | [T-xx] | abdelrahmanrizk78-creator |
-| 2 | [Member 2 name] | [ID] | [T-xx] | [username] |
-| 3 | [Member 3 name] | [ID] | [T-xx] | [username] |
-| 4 | [Member 4 name] | [ID] | [T-xx] | [username] |
-| 5 | [Member 5 name] | [ID] | [T-xx] | [username] |
+| 1 | Abdelrahman Mohamed Rizk Mohamed Abdo | 16004715 | T5 | abdelrahmanrizk78-creator |
+| 2 | Mohamed Tamer Baheer Ahmed Nasser | 16002118 | T5 | [username] |
+| 3 | Omar Mohamed Ibrahem Ahmed Salem | 16006577 | T4 | [username] |
+| 4 | Rayan Ashraf Mohamed Hazem Mostafa Osman | 16007994 | T4 | [username] |
+| 5 | Yehia Hossamelddin Zoaroban | 16007348 | T3 | [username] |
 
 ## 2. The idea
 
@@ -48,13 +48,13 @@ Everything the complete product could do:
 
 | # | Use case | Owner | Their files |
 |---|----------|-------|-------------|
-| 1 | Register and log in | Abdelrahman Rizk | `backend/models/User.js`, `controllers/authController.js`, `routes/authRoutes.js`, `middleware/auth.js`; `frontend/src/api/auth.js`, `api/authHeader.js`, `pages/LoginPage.jsx`, `pages/RegisterPage.jsx`, `components/Header.jsx`, `App.jsx` |
-| 2 | Add an expense | [Member 2 name] | `backend/models/Expense.js`, `controllers/expenseController.js` (`handleGetMine`, `handleCreate`), `routes/expenseRoutes.js`; `frontend/src/api/expenses.js`, `pages/ExpensesPage.jsx`, `pages/AddExpensePage.jsx` |
-| 3 | Edit or delete an expense | [Member 3 name] | `backend/controllers/expenseController.js` (`handleGetOne`, `handleUpdate`, `handleDelete`); `frontend/src/pages/EditExpensePage.jsx`, `components/ExpenseCard.jsx` |
-| 4 | Manage budget categories | [Member 4 name] | `backend/models/Category.js`, `controllers/categoryController.js`, `routes/categoryRoutes.js`; `frontend/src/api/categories.js`, `pages/CategoriesPage.jsx`, `components/CategoryCard.jsx`, `components/ProgressBar.jsx` |
-| 5 | Savings goals | [Member 5 name] | `backend/models/Goal.js`, `controllers/goalController.js`, `routes/goalRoutes.js`; `frontend/src/api/goals.js`, `pages/GoalsPage.jsx`, `components/GoalCard.jsx` |
+| 1 | Register and log in | Abdelrahman Mohamed Rizk | `backend/models/User.js`, `controllers/authController.js`, `routes/authRoutes.js`, `middleware/auth.js`; `frontend/src/api/auth.js`, `api/authHeader.js`, `pages/LoginPage.jsx`, `pages/RegisterPage.jsx`, `components/Header.jsx`, `App.jsx` |
+| 2 | Add an expense | Mohamed Tamer | `backend/models/Expense.js`, `controllers/expenseController.js` (`handleGetMine`, `handleCreate`), `routes/expenseRoutes.js`; `frontend/src/api/expenses.js`, `pages/ExpensesPage.jsx`, `pages/AddExpensePage.jsx` |
+| 3 | Edit or delete an expense | Omar Mohamed (assigned) · built by Mohamed Tamer | `backend/controllers/expenseController.js` (`handleGetOne`, `handleUpdate`, `handleDelete`); `frontend/src/pages/EditExpensePage.jsx`, `components/ExpenseCard.jsx` |
+| 4 | Manage budget categories | Rayan Ashraf | `backend/models/Category.js`, `controllers/categoryController.js`, `routes/categoryRoutes.js`; `frontend/src/api/categories.js`, `pages/CategoriesPage.jsx`, `components/CategoryCard.jsx`, `components/ProgressBar.jsx` |
+| 5 | Savings goals | Yehia Zoaroban (assigned) · built by Abdelrahman Mohamed Rizk | `backend/models/Goal.js`, `controllers/goalController.js`, `routes/goalRoutes.js`; `frontend/src/api/goals.js`, `pages/GoalsPage.jsx`, `components/GoalCard.jsx` |
 
-> [If a member did not take part, write it here honestly, e.g. "Use case 3 was assigned to [name], who did not take part; it was built by [name]."]
+**Note:** Omar Mohamed Ibrahem Ahmed Salem and Yehia Hossamelddin Zoaroban have not taken part in the project so far and could not be reached. So that the application is complete, the other members built their use cases: use case 3 by Mohamed Tamer, and use case 5 by Abdelrahman Mohamed Rizk. The commit history shows who wrote each file.
 
 ## 5. Data model
 
