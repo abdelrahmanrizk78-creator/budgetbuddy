@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Every file ending in .env stays on your laptop (.env.example is still pushed)
+*.env
