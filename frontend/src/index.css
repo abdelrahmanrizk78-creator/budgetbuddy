@@ -1,0 +1,141 @@
+/* The base styles from the labs */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f6f6f7;
+    color: #222;
+}
+
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+h2 { margin-top: 0; }
+
+/* The header and its links */
+.header .logo { margin: 0 0 8px; font-size: 24px; font-weight: 700; color: #e2001a; }
+.header nav {
+    display: flex;
+    flex-wrap: wrap; /* on a phone, the links go on two lines */
+    align-items: center;
+    gap: 12px 20px;
+    margin-bottom: 24px;
+}
+.header nav a { color: #e2001a; font-weight: 600; }
+.header nav span { color: #666; }
+.header nav button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #e2001a;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* A white box: forms and simple pages */
+.page {
+    max-width: 480px;
+    padding: 24px;
+    margin-bottom: 24px;
+    border-radius: 12px;
+    background: white;
+}
+.page h1 { margin-top: 0; color: #e2001a; }
+
+/* Forms: a label above each input */
+.form label { display: block; margin-bottom: 16px; }
+.form input,
+.form select,
+.inline-form input {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+    background: white;
+}
+
+/* Buttons, and links that look like buttons */
+button,
+a.button {
+    display: inline-block;
+    border: 1px solid #e2001a;
+    border-radius: 999px;
+    padding: 6px 14px;
+    background: white;
+    color: #e2001a;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.form button[type="submit"],
+.toolbar a.button {
+    background: #e2001a;
+    color: white;
+}
+button + button,
+a.button + button { margin-left: 8px; }
+button.secondary { border-color: #999; color: #555; }
+
+/* The list of cards: as many per row as fit */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+.card h3 { margin: 0 0 8px; font-size: 18px; }
+.card p { margin: 0 0 12px; color: #555; }
+.card .amount { font-size: 22px; font-weight: 700; color: #222; }
+
+/* A title with a button on its right */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.toolbar h2 { margin: 0; }
+
+/* The progress bar */
+.bar {
+    height: 10px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    background: #eee;
+    overflow: hidden;
+}
+.bar .fill { height: 100%; background: #2a9d4b; }
+.bar .fill.red { background: #e2001a; }
+
+/* Add money: the input and its button side by side */
+.inline-form { display: flex; gap: 8px; margin-bottom: 12px; }
+.inline-form input { margin-top: 0; }
+.inline-form button { flex-shrink: 0; }
+
+/* Messages */
+.error { border-left: 4px solid #e2001a; padding-left: 8px; color: #a30013; }
+.card p.error { color: #a30013; }
+.success { border-left: 4px solid #2a9d4b; padding-left: 8px; color: #1e7a39; }
+.card p.success { color: #1e7a39; }
+.hint { color: #666; font-size: 14px; }
+.danger { border: 1px solid #f3b3bb; }
+
+/* On a phone: less space around everything */
+@media (max-width: 600px) {
+    main { padding: 16px; }
+    .page { padding: 16px; }
+}
