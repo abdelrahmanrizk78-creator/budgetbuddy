@@ -16,7 +16,7 @@ function RegisterPage({ onLogIn }) {
             // Registering logs you in too: the API sends a token
             const session = await register(name, email, password);
             onLogIn(session);
-            navigate("/categories"); // a new user starts by making categories
+            navigate("/");
         } catch (err) {
             setError(err.message); // the API's message
         }

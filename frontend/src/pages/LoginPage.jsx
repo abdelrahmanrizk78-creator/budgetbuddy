@@ -15,7 +15,7 @@ function LoginPage({ onLogIn }) {
         try {
             const session = await login(email, password);
             onLogIn(session); // App remembers who logged in
-            navigate("/expenses");
+            navigate("/");
         } catch (err) {
             setError(err.message); // the API's message
         }

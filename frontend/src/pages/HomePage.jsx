@@ -11,7 +11,7 @@ function HomePage({ user }) {
             </p>
             {user ? (
                 <p>
-                    Welcome back, {user.name}! <Link to="/expenses">See my expenses</Link>
+                    Welcome back, {user.name}! You are logged in.
                 </p>
             ) : (
                 <p>
