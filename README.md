@@ -40,25 +40,26 @@ Everything the complete product could do:
 |---|----------|--------------------|--------------------|--------------------------------|
 | 1 | Register and log in | Fills in name, email and password on the Register page, or email and password on the Log in page. Can log out from the header. | They land on their pages, and the header says "Hi, name". A wrong password shows "Wrong email or password". Pages that need a login send a logged-out user to the Log in page. | Register creates a `User` document with name, email and the **bcrypt hash** of the password. Log in reads it. |
 | 2 | Add an expense | On "Add an expense", types what they paid for, the amount, the date, and picks one of their categories. | The Expenses page, with the new expense as a card and the new total spent. | Creates an `Expense` document: title, amount, date, category id, owner id. |
-| 3 | Edit or delete an expense | Clicks Edit on an expense card, changes any field, and saves. Or clicks Delete and confirms. | The Expenses page with the changed expense, or without the deleted one, and the new total. | Updates or deletes that `Expense` document. Only its owner may (403 otherwise). |
+| 3 | Edit or delete an expense *(not built, see section 4)* | Clicks Edit on an expense card, changes any field, and saves. Or clicks Delete and confirms. | The Expenses page with the changed expense, or without the deleted one, and the new total. | Updates or deletes that `Expense` document. Only its owner may (403 otherwise). |
 | 4 | Manage budget categories | On Categories, adds a category with a name and a budget; edits its name or budget; or deletes it. | Each category as a card: "spent X of Y EGP", a bar that turns red, and "Over budget by ..." when over. | Creates, updates or deletes a `Category` document. Deleting one also deletes its expenses. |
-| 5 | Savings goals | On Goals, adds a goal with a title and a target amount. Types an amount on a goal's card and clicks "Add money". Can delete a goal. | Each goal as a card: "saved X of Y EGP", a progress bar, and "Goal reached!" at the end. | Creates a `Goal` (saved starts at 0); "Add money" updates its `saved`; Delete removes it. |
+| 5 | Savings goals *(not built, see section 4)* | On Goals, adds a goal with a title and a target amount. Types an amount on a goal's card and clicks "Add money". Can delete a goal. | Each goal as a card: "saved X of Y EGP", a progress bar, and "Goal reached!" at the end. | Creates a `Goal` (saved starts at 0); "Add money" updates its `saved`; Delete removes it. |
 
 ## 4. Who owns what
 
 | # | Use case | Owner | Their files |
 |---|----------|-------|-------------|
 | 1 | Register and log in | Abdelrahman Mohamed Rizk | `backend/models/User.js`, `controllers/authController.js`, `routes/authRoutes.js`, `middleware/auth.js`; `frontend/src/api/auth.js`, `api/authHeader.js`, `pages/LoginPage.jsx`, `pages/RegisterPage.jsx`, `components/Header.jsx`, `App.jsx` |
-| 2 | Add an expense | Mohamed Tamer | `backend/models/Expense.js`, `controllers/expenseController.js` (`handleGetMine`, `handleCreate`), `routes/expenseRoutes.js`; `frontend/src/api/expenses.js`, `pages/ExpensesPage.jsx`, `pages/AddExpensePage.jsx` |
-| 3 | Edit or delete an expense | Omar Mohamed (assigned) · built by Mohamed Tamer | `backend/controllers/expenseController.js` (`handleGetOne`, `handleUpdate`, `handleDelete`); `frontend/src/pages/EditExpensePage.jsx`, `components/ExpenseCard.jsx` |
+| 2 | Add an expense | Mohamed Tamer | `backend/models/Expense.js`, `controllers/expenseController.js`, `routes/expenseRoutes.js`; `frontend/src/api/expenses.js`, `pages/ExpensesPage.jsx`, `pages/AddExpensePage.jsx`, `components/ExpenseCard.jsx` |
+| 3 | Edit or delete an expense | Omar Mohamed Ibrahem Ahmed Salem | Not built |
 | 4 | Manage budget categories | Rayan Ashraf | `backend/models/Category.js`, `controllers/categoryController.js`, `routes/categoryRoutes.js`; `frontend/src/api/categories.js`, `pages/CategoriesPage.jsx`, `components/CategoryCard.jsx`, `components/ProgressBar.jsx` |
-| 5 | Savings goals | Yehia Zoaroban (assigned) · built by Abdelrahman Mohamed Rizk | `backend/models/Goal.js`, `controllers/goalController.js`, `routes/goalRoutes.js`; `frontend/src/api/goals.js`, `pages/GoalsPage.jsx`, `components/GoalCard.jsx` |
+| 5 | Savings goals | Yehia Hossamelddin Zoaroban | Not built |
 
-**Note:** Omar Mohamed Ibrahem Ahmed Salem and Yehia Hossamelddin Zoaroban have not taken part in the project so far and could not be reached. So that the application is complete, the other members built their use cases: use case 3 by Mohamed Tamer, and use case 5 by Abdelrahman Mohamed Rizk. The commit history shows who wrote each file.
+**Note:** Omar Mohamed Ibrahem Ahmed Salem and Yehia Hossamelddin Zoaroban have not taken part in the project and could not be reached. As our TA instructed, the rest of the team did not build their use cases (3 and 5).
 
 ## 5. Data model
 
-Four models. Create, read, update and delete work on `Expense`, `Category` and `Goal`.
+Four models in the plan. `User`, `Category` and `Expense` are built; `Goal` belongs to use case 5, which was not built.
+Create, read, update and delete all work on `Category`. On `Expense`, create and read are built; its update and delete were use case 3.
 
 ```js
 // backend/models/User.js
@@ -149,14 +150,7 @@ Open the `Local:` link Vite prints (http://localhost:5173). Keep both terminals 
 | POST | `/api/auth/login` | no | 1 |
 | GET | `/api/expenses` | yes | 2 |
 | POST | `/api/expenses` | yes | 2 |
-| GET | `/api/expenses/:id` | yes | 3 |
-| PUT | `/api/expenses/:id` | yes | 3 |
-| DELETE | `/api/expenses/:id` | yes | 3 |
 | GET | `/api/categories` | yes | 4 |
 | POST | `/api/categories` | yes | 4 |
 | PUT | `/api/categories/:id` | yes | 4 |
 | DELETE | `/api/categories/:id` | yes | 4 |
-| GET | `/api/goals` | yes | 5 |
-| POST | `/api/goals` | yes | 5 |
-| PUT | `/api/goals/:id/add` | yes | 5 |
-| DELETE | `/api/goals/:id` | yes | 5 |
