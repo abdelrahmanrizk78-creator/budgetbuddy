@@ -6,6 +6,7 @@ function Header({ user, onLogOut }) {
             <p className="logo">BudgetBuddy</p>
             <nav>
                 <Link to="/">Home</Link>
+                <Link to="/categories">Categories</Link>
                 {user ? (
                     <>
                         <span>Hi, {user.name}</span>
