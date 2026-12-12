@@ -3,6 +3,7 @@ import cors from "cors";
 import { connectDB } from "./db.js";
 import authRoutes from "./routes/authRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
+import expenseRoutes from "./routes/expenseRoutes.js";
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.get("/api/health", (req, res) => {
 });
 app.use("/api/auth", authRoutes); // Use case 1: register and log in
 app.use("/api/categories", categoryRoutes);
+app.use("/api/expenses", expenseRoutes); // Use case 2: add an expense
 
 // ========== START ==========
 await connectDB();
