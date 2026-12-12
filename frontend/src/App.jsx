@@ -4,6 +4,8 @@ import Header from "./components/Header.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
+import ExpensesPage from "./pages/ExpensesPage.jsx";
+import AddExpensePage from "./pages/AddExpensePage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import CategoriesPage from "./pages/CategoriesPage.jsx";
 
@@ -36,6 +38,8 @@ function App() {
                 <Route path="/" element={<HomePage user={user} />} />
                 <Route path="/login" element={<LoginPage onLogIn={logIn} />} />
                 <Route path="/register" element={<RegisterPage onLogIn={logIn} />} />
+                <Route path="/expenses" element={user ? <ExpensesPage /> : toLogin} />
+                <Route path="/expenses/add" element={user ? <AddExpensePage /> : toLogin} />
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>
         </main>
