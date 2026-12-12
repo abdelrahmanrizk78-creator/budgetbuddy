@@ -6,6 +6,7 @@ import {
     updateCategory,
     removeCategory,
 } from "../models/Category.js";
+import { removeExpensesByCategory } from "../models/Expense.js";
 
 // GET /api/categories: only the logged-in user's categories
 export async function handleGetMine(req, res) {
@@ -45,7 +46,7 @@ export async function handleUpdate(req, res) {
     res.json(updated);
 }
 
-// DELETE /api/categories/:id
+// DELETE /api/categories/:id: the category, and every expense in it
 export async function handleDelete(req, res) {
     const category = await getCategoryById(req.params.id);
     if (!category) {
@@ -54,6 +55,8 @@ export async function handleDelete(req, res) {
     if (String(category.owner) !== req.user.id) {
         return res.status(403).json({ error: "This is not your category" });
     }
+    // An expense can't point to a category that no longer exists
+    await removeExpensesByCategory(req.params.id);
     await removeCategory(req.params.id);
     res.status(204).end();
 }

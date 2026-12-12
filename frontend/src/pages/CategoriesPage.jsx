@@ -2,9 +2,12 @@
 import { useEffect, useState } from "react";
 import CategoryCard from "../components/CategoryCard.jsx";
 import { getCategories, createCategory, updateCategory, removeCategory } from "../api/categories.js";
+import { getExpenses } from "../api/expenses.js";
 
 function CategoriesPage() {
     const [categories, setCategories] = useState([]);
+    // Only to show how much is spent in each category
+    const [expenses, setExpenses] = useState([]);
     const [name, setName] = useState("");
     const [budget, setBudget] = useState("");
     const [loading, setLoading] = useState(true);
@@ -12,10 +15,16 @@ function CategoriesPage() {
 
     // Once, when the page opens
     useEffect(() => {
-        getCategories()
-            .then((data) => setCategories(data))
-            .catch((err) => setError(err.message))
-            .finally(() => setLoading(false));
+        async function load() {
+            try {
+                setCategories(await getCategories());
+                setExpenses(await getExpenses());
+            } catch (err) {
+                setError(err.message);
+            }
+            setLoading(false);
+        }
+        load();
     }, []);
 
     // Create: the API saves it and sends it back with its _id
@@ -39,24 +48,36 @@ function CategoriesPage() {
         setCategories(categories.map((c) => (c._id === id ? updated : c)));
     }
 
+    // Delete: the API also deletes the expenses in it
     async function deleteCategory(id) {
-        if (!confirm("Delete this category?")) return;
+        if (!confirm("Delete this category and all of its expenses?")) return;
         try {
             await removeCategory(id);
             setCategories(categories.filter((c) => c._id !== id));
+            setExpenses(expenses.filter((e) => e.category && e.category._id !== id));
         } catch (err) {
             alert(`Could not delete it: ${err.message}`);
         }
     }
 
+    // How much has been spent in one category
+    function spentIn(categoryId) {
+        let total = 0;
+        for (const expense of expenses) {
+            if (expense.category && expense.category._id === categoryId) {
+                total += expense.amount;
+            }
+        }
+        return total;
+    }
+
     if (loading) return <p className="page">Loading...</p>;
 
-    // There are no expenses yet, so nothing is spent: step 2 adds this
     const cards = categories.map((category) => (
         <CategoryCard
             key={category._id}
             category={category}
-            spent={0}
+            spent={spentIn(category._id)}
             onSave={saveCategory}
             onDelete={deleteCategory}
         />
